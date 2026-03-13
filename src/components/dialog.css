@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Dialog Styling
+   Three flavors of bad news. Add alongside .window, not instead of it.
+   ========================================================================== */
+
+/* the title bar tells you how bad it is before you read a word */
+.window.error .title-bar {
+  background: linear-gradient(90deg, var(--9x8-error-red), #800000);
+}
+
+.window.warning .title-bar {
+  background: linear-gradient(90deg, #808000, #606000);
+}
+
+.window.critical .title-bar {
+  background: linear-gradient(90deg, var(--9x8-error-red), #400000);
+  animation: title-flash 1s steps(2) infinite;
+}
+
+@keyframes title-flash {
+  0%, 100% { background: linear-gradient(90deg, var(--9x8-error-red), #400000); }
+  50% { background: linear-gradient(90deg, #ff0000, #800000); }
+}
+
+/* icon slot. the exclamation mark you're already ignoring */
+.window.error .window-body::before,
+.window.warning .window-body::before,
+.window.critical .window-body::before {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 24px;
+  vertical-align: middle;
+  font-family: "Segoe UI Symbol", "Arial", sans-serif;
+}
+
+/* BSOD. z-index 99999. you're not clicking out of this one */
+.bsod {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--9x8-bsod-blue);
+  color: white;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 14px;
+  padding: 40px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bsod-content {
+  max-width: 80ch;
+  text-align: center;
+}
+
+.bsod-title {
+  background: var(--9x8-corrupt-grey);
+  color: var(--9x8-bsod-blue);
+  padding: 2px 8px;
+  display: inline-block;
+  margin-bottom: 16px;
+}

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9x8 - Corrupted Windows 98 CSS Framework</title>
+  <link rel="stylesheet" href="https://unpkg.com/98.css">
+  <link rel="stylesheet" href="../dist/9x8.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+    }
+
+    /* Desktop */
+    .desktop {
+      position: fixed;
+      inset: 0;
+      bottom: 36px;
+      background: #008080;
+    }
+
+    .desktop .window {
+      position: absolute;
+      cursor: default;
+      min-width: 200px;
+      max-width: 90vw;
+    }
+
+    /* Taskbar */
+    .taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: #c0c0c0;
+      border-top: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      padding: 2px 4px;
+      gap: 2px;
+      z-index: 20000;
+      box-shadow: inset 0 1px 0 #dfdfdf;
+    }
+
+    .taskbar button {
+      font-size: 11px;
+      padding: 2px 6px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .start-btn {
+      font-weight: bold;
+      padding: 2px 8px !important;
+      margin-right: 4px;
+    }
+
+    .taskbar-divider {
+      width: 2px;
+      height: 24px;
+      border-left: 1px solid #808080;
+      border-right: 1px solid #fff;
+      margin: 0 2px;
+    }
+
+    .taskbar-clock {
+      margin-left: auto;
+      border: 1px inset;
+      padding: 2px 8px;
+      font-size: 11px;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* Settings panel (popup from taskbar) */
+    .settings-panel {
+      position: fixed;
+      bottom: 38px;
+      left: 4px;
+      width: 380px;
+      z-index: 19999;
+      display: none;
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    .settings-panel .window-body {
+      padding: 8px 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .setting-row label {
+      font-size: 11px;
+      font-weight: bold;
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .setting-row input[type="range"] {
+      flex: 1;
+    }
+
+    .setting-row .val {
+      min-width: 16px;
+      font-size: 11px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .settings-divider {
+      border: none;
+      border-top: 1px solid #808080;
+      border-bottom: 1px solid #fff;
+      margin: 6px 0;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .preset-row button {
+      font-size: 10px;
+      padding: 1px 6px;
+    }
+
+    /* Spawn menu */
+    .spawn-menu {
+      position: fixed;
+      bottom: 38px;
+      z-index: 19998;
+      display: none;
+    }
+
+    .spawn-menu.open {
+      display: block;
+    }
+
+    .spawn-menu .window-body {
+      padding: 4px;
+    }
+
+    .spawn-menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 2px;
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+
+    /* CRT overlay on desktop */
+    .desktop-crt-overlay {
+      position: fixed;
+      inset: 0;
+      bottom: 36px;
+      pointer-events: none;
+      z-index: 19000;
+    }
+
+    /* Desktop icons */
+    .desktop-icon {
+      position: absolute;
+      width: 64px;
+      text-align: center;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .desktop-icon:hover {
+      background: rgba(0, 0, 128, 0.3);
+    }
+
+    .desktop-icon .icon-img {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .desktop-icon .icon-label {
+      color: #fff;
+      font-size: 11px;
+      text-shadow: 1px 1px 1px #000;
+      word-wrap: break-word;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Desktop surface -->
+<div class="desktop" id="desktop">
+
+  <!-- Desktop icons -->
+  <div class="desktop-icon" style="left: 16px; top: 16px;" data-spawn="about">
+    <div class="icon-img">&#128187;</div>
+    <div class="icon-label">About 9x8</div>
+  </div>
+  <div class="desktop-icon" style="left: 16px; top: 100px;" data-spawn="error">
+    <div class="icon-img">&#9888;</div>
+    <div class="icon-label">Error</div>
+  </div>
+  <div class="desktop-icon" style="left: 16px; top: 184px;" data-spawn="terminal">
+    <div class="icon-img">&#128424;</div>
+    <div class="icon-label">Terminal</div>
+  </div>
+  <div class="desktop-icon" style="left: 16px; top: 268px;" data-spawn="cascade">
+    <div class="icon-img">&#128165;</div>
+    <div class="icon-label">Cascade</div>
+  </div>
+  <div class="desktop-icon" style="left: 16px; top: 352px;" data-spawn="bsod">
+    <div class="icon-img">&#128308;</div>
+    <div class="icon-label">BSoD</div>
+  </div>
+
+  <!-- CRT overlay layer (controlled by slider) -->
+  <div class="desktop-crt-overlay" id="crt-overlay"></div>
+</div>
+
+<!-- Settings panel -->
+<div class="settings-panel" id="settings-panel">
+  <div class="window">
+    <div class="title-bar">
+      <div class="title-bar-text">Corruption Settings</div>
+      <div class="title-bar-controls">
+        <button aria-label="Close" id="settings-close"></button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="setting-row">
+        <label>Overall:</label>
+        <input type="range" id="slider-overall" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-overall">0</span>
+      </div>
+      <div class="preset-row">
+        <button data-preset="0">None</button>
+        <button data-preset="2">Low</button>
+        <button data-preset="5">Med</button>
+        <button data-preset="8">High</button>
+        <button data-preset="10">Fatal</button>
+      </div>
+      <hr class="settings-divider">
+      <div class="setting-row">
+        <label>Glitch:</label>
+        <input type="range" id="slider-glitch" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-glitch">0</span>
+      </div>
+      <div class="setting-row">
+        <label>Shake:</label>
+        <input type="range" id="slider-shake" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-shake">0</span>
+      </div>
+      <div class="setting-row">
+        <label>Flicker:</label>
+        <input type="range" id="slider-flicker" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-flicker">0</span>
+      </div>
+      <div class="setting-row">
+        <label>Miscolor:</label>
+        <input type="range" id="slider-miscolor" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-miscolor">0</span>
+      </div>
+      <div class="setting-row">
+        <label>Chromatic:</label>
+        <input type="range" id="slider-chromatic" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-chromatic">0</span>
+      </div>
+      <div class="setting-row">
+        <label>CRT:</label>
+        <input type="range" id="slider-crt" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-crt">0</span>
+      </div>
+      <div class="setting-row">
+        <label>Melty:</label>
+        <input type="range" id="slider-melty" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-melty">0</span>
+      </div>
+      <div class="setting-row">
+        <label>Pixelated:</label>
+        <input type="range" id="slider-pixelated" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-pixelated">0</span>
+      </div>
+      <div class="setting-row">
+        <label>Title Glitch:</label>
+        <input type="range" id="slider-titleGlitch" min="0" max="10" step="1" value="0">
+        <span class="val" id="val-titleGlitch">0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Spawn menu -->
+<div class="spawn-menu" id="spawn-menu">
+  <div class="window" style="width: 180px;">
+    <div class="title-bar">
+      <div class="title-bar-text">Spawn Window</div>
+    </div>
+    <div class="window-body">
+      <button data-spawn="about">About 9x8</button>
+      <button data-spawn="error">Error Dialog</button>
+      <button data-spawn="warning">Warning Dialog</button>
+      <button data-spawn="critical">Fatal Exception</button>
+      <button data-spawn="terminal">CRT Terminal</button>
+      <button data-spawn="progress">Progress Bar</button>
+      <button data-spawn="cascade">Popup Cascade</button>
+      <button data-spawn="bsod">Blue Screen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Taskbar -->
+<div class="taskbar" id="taskbar">
+  <button class="start-btn" id="btn-start">Start</button>
+  <div class="taskbar-divider"></div>
+  <button id="btn-spawn">Spawn</button>
+  <button id="btn-settings">Settings</button>
+  <button id="btn-cascade-all">Cascade!</button>
+  <button id="btn-clear">Clear All</button>
+  <div class="taskbar-divider"></div>
+  <div class="taskbar-clock" id="clock">12:00 AM</div>
+</div>
+
+<script src="9x8-demo.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var desktop = document.getElementById('desktop');
+  var highestZ = 100;
+  var spawnCount = 0;
+
+  // ===== CLOCK =====
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    document.getElementById('clock').textContent = h + ':' + (m < 10 ? '0' : '') + m + ' ' + ampm;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  // ===== CURRENT EFFECT LEVELS =====
+  var levels = {
+    glitch: 0, shake: 0, flicker: 0, miscolor: 0,
+    chromatic: 0, crt: 0, melty: 0, pixelated: 0, titleGlitch: 0
+  };
+
+  var effectPrefixes = {
+    glitch: 'glitch-', shake: 'shake-', flicker: 'flicker-',
+    miscolor: 'miscolor-', chromatic: 'chromatic-',
+    crt: 'crt-', melty: 'melty-', pixelated: 'pixelated-'
+  };
+
+  // ===== APPLY EFFECTS TO ALL SPAWNED WINDOWS =====
+  function applyEffectsToWindow(win) {
+    Object.keys(effectPrefixes).forEach(function (name) {
+      var prefix = effectPrefixes[name];
+      for (var i = 1; i <= 10; i++) {
+        win.classList.remove(prefix + i);
+      }
+      if (levels[name] > 0) {
+        win.classList.add(prefix + levels[name]);
+      }
+    });
+  }
+
+  function applyEffectsToAll() {
+    var wins = desktop.querySelectorAll('.window[data-spawned]');
+    wins.forEach(applyEffectsToWindow);
+
+    // CRT overlay on desktop
+    var overlay = document.getElementById('crt-overlay');
+    for (var i = 1; i <= 10; i++) {
+      overlay.classList.remove('crt-' + i);
+    }
+    if (levels.crt > 0) {
+      overlay.classList.add('crt-' + levels.crt);
+    }
+
+    // Title glitch
+    nx8.updateTitleGlitchLevel(levels.titleGlitch);
+  }
+
+  // ===== SETTINGS PANEL =====
+  var settingsPanel = document.getElementById('settings-panel');
+  var spawnMenu = document.getElementById('spawn-menu');
+
+  document.getElementById('btn-settings').addEventListener('click', function () {
+    spawnMenu.classList.remove('open');
+    settingsPanel.classList.toggle('open');
+  });
+  document.getElementById('settings-close').addEventListener('click', function () {
+    settingsPanel.classList.remove('open');
+  });
+
+  // Per-effect sliders
+  var effectNames = ['glitch', 'shake', 'flicker', 'miscolor', 'chromatic', 'crt', 'melty', 'pixelated', 'titleGlitch'];
+
+  effectNames.forEach(function (name) {
+    var slider = document.getElementById('slider-' + name);
+    var val = document.getElementById('val-' + name);
+    if (!slider || !val) return;
+
+    slider.addEventListener('input', function () {
+      var v = parseInt(slider.value);
+      val.textContent = v;
+      levels[name] = v;
+      applyEffectsToAll();
+    });
+  });
+
+  // Overall slider
+  var overallSlider = document.getElementById('slider-overall');
+  var overallVal = document.getElementById('val-overall');
+
+  overallSlider.addEventListener('input', function () {
+    var v = parseInt(overallSlider.value);
+    overallVal.textContent = v;
+
+    effectNames.forEach(function (name) {
+      levels[name] = v;
+      var slider = document.getElementById('slider-' + name);
+      var val = document.getElementById('val-' + name);
+      if (slider) slider.value = v;
+      if (val) val.textContent = v;
+    });
+    applyEffectsToAll();
+  });
+
+  // Presets
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      overallSlider.value = btn.dataset.preset;
+      overallSlider.dispatchEvent(new Event('input'));
+    });
+  });
+
+  // ===== SPAWN MENU =====
+  document.getElementById('btn-spawn').addEventListener('click', function () {
+    settingsPanel.classList.remove('open');
+    spawnMenu.classList.toggle('open');
+  });
+
+  // ===== SPAWN WINDOWS =====
+  var errorMessages = [
+    ['Error', 'This program has performed an illegal operation.'],
+    ['Error', 'Cannot find HIMEM.SYS'],
+    ['Error', 'Explorer.EXE has caused an error in KERNEL32.DLL'],
+    ['Error', 'Stack overflow in module SHLWAPI.DLL'],
+    ['Error', 'Runtime Error! Abnormal program termination.'],
+    ['Error', 'The application failed to initialize properly (0xc0000005).'],
+  ];
+
+  var warningMessages = [
+    ['Warning', 'Not enough memory to complete this operation.'],
+    ['Warning', 'Disk space is running low.'],
+    ['Warning', 'The system is dangerously low on resources.'],
+    ['Warning', 'Windows was not properly shut down.'],
+  ];
+
+  var criticalMessages = [
+    ['Fatal Exception', 'A fatal exception 0E has occurred at 0028:C0034B03.'],
+    ['Fatal Exception', 'Windows protection error. Restart your computer.'],
+    ['Fatal Exception', 'Exception 06 at 0137:BFF9DFFF'],
+    ['Fatal Exception', 'An error has occurred in your program. To keep working, click Ignore.'],
+  ];
+
+  function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function randomPosition() {
+    var x = 80 + Math.floor(Math.random() * (window.innerWidth - 400));
+    var y = 20 + Math.floor(Math.random() * (window.innerHeight - 250));
+    return { x: Math.max(80, x), y: Math.max(10, y) };
+  }
+
+  function makeWindow(titleText, bodyContent, extraClass) {
+    var win = document.createElement('div');
+    win.className = 'window' + (extraClass ? ' ' + extraClass : '');
+    win.setAttribute('data-spawned', 'true');
+    win.setAttribute('data-interactive', 'true');
+    win.setAttribute('data-glitch-title', 'true');
+    win.style.width = '280px';
+    win.style.zIndex = ++highestZ;
+
+    var pos = randomPosition();
+    win.style.left = pos.x + 'px';
+    win.style.top = pos.y + 'px';
+
+    var tb = document.createElement('div');
+    tb.className = 'title-bar';
+    var tt = document.createElement('div');
+    tt.className = 'title-bar-text';
+    tt.textContent = titleText;
+
+    var tc = document.createElement('div');
+    tc.className = 'title-bar-controls';
+    ['Minimize', 'Maximize', 'Close'].forEach(function (label) {
+      var btn = document.createElement('button');
+      btn.setAttribute('aria-label', label);
+      tc.appendChild(btn);
+    });
+
+    tb.appendChild(tt);
+    tb.appendChild(tc);
+
+    var bd = document.createElement('div');
+    bd.className = 'window-body';
+
+    if (typeof bodyContent === 'string') {
+      var p = document.createElement('p');
+      p.textContent = bodyContent;
+      bd.appendChild(p);
+
+      var bw = document.createElement('div');
+      bw.style.textAlign = 'center';
+      bw.style.marginTop = '8px';
+      var ok = document.createElement('button');
+      ok.textContent = 'OK';
+      bw.appendChild(ok);
+      var cancel = document.createElement('button');
+      cancel.textContent = 'Cancel';
+      cancel.style.marginLeft = '4px';
+      bw.appendChild(cancel);
+      bd.appendChild(bw);
+    } else {
+      bd.appendChild(bodyContent);
+    }
+
+    win.appendChild(tb);
+    win.appendChild(bd);
+
+    applyEffectsToWindow(win);
+    desktop.appendChild(win);
+    spawnCount++;
+
+    // Store original title for glitch
+    tt.dataset.originalTitle = titleText;
+
+    return win;
+  }
+
+  function spawnAbout() {
+    var body = document.createElement('div');
+
+    var p1 = document.createElement('p');
+    p1.textContent = '9x8 is a CSS framework that adds corruption and chaos effects on top of 98.css.';
+    body.appendChild(p1);
+
+    var p2 = document.createElement('p');
+    p2.style.marginTop = '8px';
+    var code = document.createElement('code');
+    code.textContent = 'npm install 9x8';
+    p2.appendChild(code);
+    body.appendChild(p2);
+
+    var p3 = document.createElement('p');
+    p3.style.marginTop = '8px';
+    p3.textContent = 'Use the Settings panel to adjust corruption levels. Spawn windows and watch them break.';
+    body.appendChild(p3);
+
+    var bw = document.createElement('div');
+    bw.style.textAlign = 'center';
+    bw.style.marginTop = '12px';
+    var ok = document.createElement('button');
+    ok.textContent = 'OK';
+    bw.appendChild(ok);
+    body.appendChild(bw);
+
+    makeWindow('About 9x8', body);
+  }
+
+  function spawnError() {
+    var msg = pickRandom(errorMessages);
+    makeWindow(msg[0], msg[1], 'error');
+  }
+
+  function spawnWarning() {
+    var msg = pickRandom(warningMessages);
+    makeWindow(msg[0], msg[1], 'warning');
+  }
+
+  function spawnCritical() {
+    var msg = pickRandom(criticalMessages);
+    makeWindow(msg[0], msg[1], 'critical');
+  }
+
+  function spawnTerminal() {
+    var body = document.createElement('div');
+    body.style.background = '#000';
+    body.style.color = '#6cff6c';
+    body.style.fontFamily = '"Lucida Console", "Courier New", monospace';
+    body.style.fontSize = '12px';
+    body.style.padding = '8px';
+    body.style.minHeight = '100px';
+
+    var lines = [
+      'C:\\> dir /s /b *.exe',
+      'C:\\WINDOWS\\SYSTEM\\kernel32.dll',
+      'C:\\WINDOWS\\SYSTEM\\user32.dll',
+      'C:\\WINDOWS\\SYSTEM\\gdi32.dll',
+      '',
+      'WARNING: 3 files corrupted'
+    ];
+    lines.forEach(function (line) {
+      var p = document.createElement('p');
+      p.className = 'phosphor-green';
+      p.style.margin = '0';
+      p.textContent = line || '\u00A0';
+      body.appendChild(p);
+    });
+
+    var win = makeWindow('C:\\WINDOWS\\SYSTEM32\\cmd.exe', body);
+    win.style.width = '360px';
+  }
+
+  function spawnProgress() {
+    var body = document.createElement('div');
+
+    var label = document.createElement('p');
+    label.textContent = 'Installing corrupted_drivers.exe...';
+    body.appendChild(label);
+
+    var variants = ['regress', 'progress-stuck', 'progress-erratic'];
+    var variant = pickRandom(variants);
+
+    var wrap = document.createElement('div');
+    wrap.className = variant;
+    wrap.style.marginTop = '8px';
+    var pi = document.createElement('div');
+    pi.className = 'progress-indicator';
+    var bar = document.createElement('div');
+    bar.className = 'progress-indicator-bar';
+    if (variant === 'regress') bar.style.width = '100%';
+    pi.appendChild(bar);
+    wrap.appendChild(pi);
+    body.appendChild(wrap);
+
+    var bw = document.createElement('div');
+    bw.style.textAlign = 'center';
+    bw.style.marginTop = '8px';
+    var cancel = document.createElement('button');
+    cancel.textContent = 'Cancel';
+    bw.appendChild(cancel);
+    body.appendChild(bw);
+
+    makeWindow('Installing...', body);
+  }
+
+  function spawnCascade() {
+    var count = 6 + Math.floor(Math.random() * 7);
+    for (var i = 0; i < count; i++) {
+      var msgs = [].concat(errorMessages, criticalMessages);
+      var msg = pickRandom(msgs);
+      setTimeout(function (m) {
+        return function () { makeWindow(m[0], m[1], 'error'); };
+      }(msg), i * 120);
+    }
+  }
+
+  function spawnBsod() {
+    var overlay = document.createElement('div');
+    overlay.className = 'bsod';
+    overlay.style.position = 'fixed';
+    overlay.style.inset = '0';
+    overlay.style.zIndex = '30000';
+    overlay.style.cursor = 'pointer';
+
+    var content = document.createElement('div');
+    content.className = 'bsod-content';
+
+    var title = document.createElement('span');
+    title.className = 'bsod-title';
+    title.textContent = ' Windows ';
+    content.appendChild(title);
+
+    var text = document.createTextNode(
+      '\n\nA fatal exception 0E has occurred at 0028:C0034B03 in VXD VMM(01) +\n' +
+      '00014B03. The current application will be terminated.\n\n' +
+      '*  Press any key to terminate the current application.\n' +
+      '*  Press CTRL+ALT+DEL again to restart your computer. You will\n' +
+      '   lose any unsaved information in all applications.\n\n' +
+      '              Press any key to continue _'
+    );
+    content.appendChild(text);
+    overlay.appendChild(content);
+
+    overlay.addEventListener('click', function () {
+      overlay.remove();
+    });
+
+    document.body.appendChild(overlay);
+  }
+
+  // Spawn handlers
+  var spawnActions = {
+    about: spawnAbout,
+    error: spawnError,
+    warning: spawnWarning,
+    critical: spawnCritical,
+    terminal: spawnTerminal,
+    progress: spawnProgress,
+    cascade: spawnCascade,
+    bsod: spawnBsod
+  };
+
+  // Spawn menu buttons
+  document.querySelectorAll('[data-spawn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var action = btn.dataset.spawn;
+      if (spawnActions[action]) spawnActions[action]();
+      spawnMenu.classList.remove('open');
+    });
+  });
+
+  // Taskbar buttons
+  document.getElementById('btn-cascade-all').addEventListener('click', spawnCascade);
+
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    var wins = desktop.querySelectorAll('.window[data-spawned]');
+    wins.forEach(function (w) { w.remove(); });
+    spawnCount = 0;
+  });
+
+  document.getElementById('btn-start').addEventListener('click', function () {
+    // Spawn about window
+    spawnAbout();
+  });
+
+  // Close menus when clicking desktop
+  desktop.addEventListener('click', function (e) {
+    if (e.target === desktop) {
+      settingsPanel.classList.remove('open');
+      spawnMenu.classList.remove('open');
+    }
+  });
+
+  // Spawn initial about window
+  spawnAbout();
+
+})();
+</script>
+
+</body>
+</html>

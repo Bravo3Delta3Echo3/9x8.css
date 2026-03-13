@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Glitch
+   1 is a twitch you blame on your eyes. 10 is the text leaving its body.
+   Requires data-text matching the element content.
+   HTML: <span class="glitch-5" data-text="ERROR">ERROR</span>
+   ========================================================================== */
+
+.glitch-1, .glitch-2, .glitch-3, .glitch-4, .glitch-5,
+.glitch-6, .glitch-7, .glitch-8, .glitch-9, .glitch-10 {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-1::before, .glitch-1::after,
+.glitch-2::before, .glitch-2::after,
+.glitch-3::before, .glitch-3::after,
+.glitch-4::before, .glitch-4::after,
+.glitch-5::before, .glitch-5::after,
+.glitch-6::before, .glitch-6::after,
+.glitch-7::before, .glitch-7::after,
+.glitch-8::before, .glitch-8::after,
+.glitch-9::before, .glitch-9::after,
+.glitch-10::before, .glitch-10::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 1-2: could be your eyes. it's not */
+.glitch-1::before { left: 0.2px; text-shadow: -0.2px 0 #ff00ff; animation: glitch-layer-1 6s infinite linear alternate-reverse; }
+.glitch-1::after  { left: -0.1px; text-shadow: 0.2px 0 #00fffc; animation: glitch-layer-2 5s infinite linear alternate-reverse; }
+
+.glitch-2::before { left: 0.3px; text-shadow: -0.3px 0 #ff00ff; animation: glitch-layer-1 5s infinite linear alternate-reverse; }
+.glitch-2::after  { left: -0.2px; text-shadow: 0.3px 0 #00fffc; animation: glitch-layer-2 4.5s infinite linear alternate-reverse; }
+
+/* 3-4: nobody's pretending this is fine anymore */
+.glitch-3::before { left: 0.5px; text-shadow: -0.5px 0 #ff00ff; animation: glitch-layer-1 4.5s infinite linear alternate-reverse; }
+.glitch-3::after  { left: -0.3px; text-shadow: 0.5px 0 #00fffc; animation: glitch-layer-2 4s infinite linear alternate-reverse; }
+
+.glitch-4::before { left: 0.8px; text-shadow: -0.8px 0 #ff00ff; animation: glitch-layer-1 4s infinite linear alternate-reverse; }
+.glitch-4::after  { left: -0.5px; text-shadow: 0.8px 0 #00fffc; animation: glitch-layer-2 3.5s infinite linear alternate-reverse; }
+
+/* 5-6: the interesting part of the failure curve */
+.glitch-5::before { left: 1px; text-shadow: -1px 0 #ff00ff; animation: glitch-layer-1 3.5s infinite linear alternate-reverse; }
+.glitch-5::after  { left: -0.6px; text-shadow: 1px 0 #00fffc; animation: glitch-layer-2 3s infinite linear alternate-reverse; }
+
+.glitch-6::before { left: 1.5px; text-shadow: -1.5px 0 #ff00ff; animation: glitch-layer-1 3s infinite linear alternate-reverse; }
+.glitch-6::after  { left: -1px; text-shadow: 1.5px 0 #00fffc; animation: glitch-layer-2 2.5s infinite linear alternate-reverse; }
+
+/* 7-8: your display is fighting you now */
+.glitch-7::before { left: 2px; text-shadow: -2px 0 #ff00ff; animation: glitch-layer-1 2.5s infinite linear alternate-reverse; }
+.glitch-7::after  { left: -1.5px; text-shadow: 2px 0 #00fffc; animation: glitch-layer-2 2s infinite linear alternate-reverse; }
+
+.glitch-8::before { left: 2.5px; text-shadow: -2.5px 0 #ff00ff; animation: glitch-layer-1 2s infinite linear alternate-reverse; }
+.glitch-8::after  { left: -2px; text-shadow: 2.5px 0 #00fffc; animation: glitch-layer-2 1.5s infinite linear alternate-reverse; }
+
+/* 9-10: whatever was here, it's gone. you're reading noise */
+.glitch-9::before { left: 3px; text-shadow: -3px 0 #ff00ff; animation: glitch-layer-1 1.5s infinite linear alternate-reverse; }
+.glitch-9::after  { left: -2.5px; text-shadow: 3px 0 #00fffc; animation: glitch-layer-2 1s infinite linear alternate-reverse; }
+
+.glitch-10::before { left: 4px; text-shadow: -4px 0 #ff00ff; animation: glitch-layer-1 0.8s infinite linear alternate-reverse; }
+.glitch-10::after  { left: -3px; text-shadow: 4px 0 #00fffc; animation: glitch-layer-2 0.6s infinite linear alternate-reverse; }
+
+@keyframes glitch-layer-1 {
+  0%   { clip-path: inset(40% 0 50% 0); transform: translateX(-2px); }
+  5%   { clip-path: inset(80% 0 5% 0);  transform: translateX(4px); }
+  10%  { clip-path: inset(10% 0 75% 0);  transform: translateX(-1px); }
+  15%  { clip-path: inset(55% 0 30% 0);  transform: translateX(3px); }
+  20%  { clip-path: inset(25% 0 60% 0);  transform: translateX(-4px); }
+  25%  { clip-path: inset(70% 0 15% 0);  transform: translateX(2px); }
+  30%  { clip-path: inset(5% 0 85% 0);   transform: translateX(-3px); }
+  35%  { clip-path: inset(45% 0 40% 0);  transform: translateX(4px); }
+  40%  { clip-path: inset(90% 0 2% 0);   transform: translateX(-1px); }
+  45%  { clip-path: inset(15% 0 70% 0);  transform: translateX(5px); }
+  50%  { clip-path: inset(60% 0 25% 0);  transform: translateX(-3px); }
+  55%  { clip-path: inset(35% 0 55% 0);  transform: translateX(1px); }
+  60%  { clip-path: inset(75% 0 10% 0);  transform: translateX(-5px); }
+  65%  { clip-path: inset(20% 0 65% 0);  transform: translateX(3px); }
+  70%  { clip-path: inset(50% 0 35% 0);  transform: translateX(-2px); }
+  75%  { clip-path: inset(85% 0 5% 0);   transform: translateX(3px); }
+  80%  { clip-path: inset(30% 0 55% 0);  transform: translateX(-4px); }
+  85%  { clip-path: inset(65% 0 20% 0);  transform: translateX(1px); }
+  90%  { clip-path: inset(10% 0 80% 0);  transform: translateX(4px); }
+  95%  { clip-path: inset(50% 0 35% 0);  transform: translateX(-2px); }
+  100% { clip-path: inset(40% 0 45% 0);  transform: translateX(1px); }
+}
+
+@keyframes glitch-layer-2 {
+  0%   { clip-path: inset(60% 0 25% 0);  transform: translateX(2px); }
+  5%   { clip-path: inset(15% 0 70% 0);  transform: translateX(-3px); }
+  10%  { clip-path: inset(85% 0 5% 0);   transform: translateX(2px); }
+  15%  { clip-path: inset(30% 0 55% 0);  transform: translateX(-4px); }
+  20%  { clip-path: inset(70% 0 15% 0);  transform: translateX(3px); }
+  25%  { clip-path: inset(5% 0 85% 0);   transform: translateX(-1px); }
+  30%  { clip-path: inset(50% 0 35% 0);  transform: translateX(5px); }
+  35%  { clip-path: inset(20% 0 65% 0);  transform: translateX(-4px); }
+  40%  { clip-path: inset(75% 0 10% 0);  transform: translateX(1px); }
+  45%  { clip-path: inset(40% 0 45% 0);  transform: translateX(-3px); }
+  50%  { clip-path: inset(90% 0 2% 0);   transform: translateX(3px); }
+  55%  { clip-path: inset(10% 0 75% 0);  transform: translateX(-5px); }
+  60%  { clip-path: inset(55% 0 30% 0);  transform: translateX(2px); }
+  65%  { clip-path: inset(25% 0 60% 0);  transform: translateX(-1px); }
+  70%  { clip-path: inset(80% 0 5% 0);   transform: translateX(4px); }
+  75%  { clip-path: inset(35% 0 50% 0);  transform: translateX(-2px); }
+  80%  { clip-path: inset(65% 0 20% 0);  transform: translateX(4px); }
+  85%  { clip-path: inset(45% 0 40% 0);  transform: translateX(-1px); }
+  90%  { clip-path: inset(5% 0 80% 0);   transform: translateX(3px); }
+  95%  { clip-path: inset(55% 0 30% 0);  transform: translateX(-3px); }
+  100% { clip-path: inset(70% 0 15% 0);  transform: translateX(2px); }
+}

@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Die Mid-Render
+   Gets halfway through drawing, then quits. The grey is permanent.
+   ========================================================================== */
+
+.die {
+  animation: die 2s forwards;
+}
+
+.die-slow {
+  animation: die 5s forwards;
+}
+
+.die-instant {
+  animation: die 0.3s forwards;
+}
+
+@keyframes die {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    filter: none;
+  }
+  60% {
+    clip-path: inset(0 0 40% 0);
+    filter: none;
+  }
+  60.1%, 100% {
+    clip-path: inset(0 0 40% 0);
+    filter: saturate(0) brightness(0.7);
+  }
+}
+
+/* corrupt variant: the colors go wrong right before it flatlines */
+.die-corrupt {
+  animation: die-corrupt 3s forwards;
+}
+
+@keyframes die-corrupt {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    filter: none;
+    transform: none;
+  }
+  40% {
+    clip-path: inset(0 0 50% 0);
+    filter: none;
+    transform: none;
+  }
+  50% {
+    clip-path: inset(0 0 40% 0);
+    filter: hue-rotate(30deg);
+    transform: skewX(1deg);
+  }
+  60% {
+    clip-path: inset(0 0 35% 0);
+    filter: hue-rotate(60deg) saturate(0.5);
+    transform: skewX(-2deg);
+  }
+  60.1%, 100% {
+    clip-path: inset(0 0 35% 0);
+    filter: hue-rotate(60deg) saturate(0) brightness(0.6);
+    transform: skewX(-2deg);
+  }
+}

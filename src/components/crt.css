@@ -1,0 +1,87 @@
+/* ==========================================================================
+   CRT Overlay
+   1 is nostalgia. 10 is the monitor in the server room nobody's replaced since Clinton.
+   Goes on containers, not inline elements.
+   ========================================================================== */
+
+.crt-1, .crt-2, .crt-3, .crt-4, .crt-5,
+.crt-6, .crt-7, .crt-8, .crt-9, .crt-10 {
+  position: relative;
+}
+
+/* scanlines on ::before, sitting on top of whatever you thought you were reading */
+.crt-1::before, .crt-2::before, .crt-3::before, .crt-4::before, .crt-5::before,
+.crt-6::before, .crt-7::before, .crt-8::before, .crt-9::before, .crt-10::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  mix-blend-mode: multiply;
+}
+
+.crt-1::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 4px); }
+.crt-2::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 2px, transparent 2px, transparent 4px); }
+.crt-3::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 2px, transparent 2px, transparent 4px); }
+.crt-4::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 4px); }
+.crt-5::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px); }
+.crt-6::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px); }
+.crt-7::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); }
+.crt-8::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px); }
+.crt-9::before  { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px); }
+.crt-10::before { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px); }
+
+/* RGB subpixel bleed on ::after. at level 4 you start seeing the triad */
+.crt-4::after, .crt-5::after, .crt-6::after, .crt-7::after,
+.crt-8::after, .crt-9::after, .crt-10::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(90deg, rgba(255,0,0,0.06), rgba(0,255,0,0.02), rgba(0,0,255,0.06));
+  background-size: 3px 100%;
+}
+
+/* vignette. the edges go dark because the tube is dying from the outside in */
+.crt-6::after, .crt-7::after, .crt-8::after, .crt-9::after, .crt-10::after {
+  mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+}
+
+/* the refresh line crawling down the screen. add .crt-beam as a sibling */
+.crt-beam {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 48%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 52%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: beam-sweep 8s linear infinite;
+}
+
+@keyframes beam-sweep {
+  0%   { background-position: 0 -100%; }
+  100% { background-position: 0 200%; }
+}
+
+/* phosphor glow. pick your decade */
+.phosphor {
+  text-shadow: 0 0 3px currentColor, 0 0 8px currentColor;
+}
+
+.phosphor-green {
+  color: #6cff6c;
+  text-shadow: 0 0 3px rgba(108,255,108,0.6), 0 0 8px rgba(108,255,108,0.35), 0 0 14px rgba(108,255,108,0.15);
+}
+
+.phosphor-amber {
+  color: #ffb000;
+  text-shadow: 0 0 3px rgba(255,176,0,0.6), 0 0 8px rgba(255,176,0,0.35), 0 0 14px rgba(255,176,0,0.15);
+}

@@ -1,0 +1,40 @@
+/* ==========================================================================
+   9x8 Variables
+   One variable controls the decay. Everything downstream just follows orders.
+   ========================================================================== */
+
+@property --corruption {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+:root {
+  --corruption: 0;
+
+  /* the source of truth. hardcode something else and you deserve what happens */
+  --9x8-glitch-offset: calc(var(--corruption) * 0.5px);
+  --9x8-hue-shift: calc(var(--corruption) * 8deg);
+  --9x8-saturation: calc(1 - var(--corruption) * 0.06);
+  --9x8-contrast: calc(1 + var(--corruption) * 0.03);
+  --9x8-scanline-opacity: calc(var(--corruption) * 0.08);
+  --9x8-shake-magnitude: calc(var(--corruption) * 1px);
+  --9x8-flicker-intensity: calc(var(--corruption) * 0.008);
+  --9x8-color-bleed: calc(var(--corruption) * 0.02);
+  --9x8-cascade-offset: calc(var(--corruption) * 3px);
+  --9x8-aberration-offset: calc(var(--corruption) * 0.4px);
+
+  /* colors that shouldn't exist. the GPU loaded wrong and nobody noticed */
+  --9x8-corrupt-blue: rgb(0, 40, 120);
+  --9x8-corrupt-grey: rgb(180, 180, 172);
+  --9x8-corrupt-bg: rgba(0, 40, 120, 0.15);
+  --9x8-error-red: rgb(200, 0, 0);
+  --9x8-warning-yellow: rgb(255, 255, 0);
+  --9x8-bsod-blue: rgb(0, 0, 170);
+
+  /* timing. slower is dread, faster is panic */
+  --9x8-glitch-speed: 3s;
+  --9x8-flicker-speed: 3.5s;
+  --9x8-shake-speed: 0.5s;
+  --9x8-cascade-delay: 0.15s;
+}

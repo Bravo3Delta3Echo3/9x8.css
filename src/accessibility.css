@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Accessibility
+   You asked the OS for no motion. We actually listen.
+   Static effects stay -- they're not going anywhere, and neither are you.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* glitch: frozen mid-seizure */
+  .glitch-1::before, .glitch-1::after,
+  .glitch-2::before, .glitch-2::after,
+  .glitch-3::before, .glitch-3::after,
+  .glitch-4::before, .glitch-4::after,
+  .glitch-5::before, .glitch-5::after,
+  .glitch-6::before, .glitch-6::after,
+  .glitch-7::before, .glitch-7::after,
+  .glitch-8::before, .glitch-8::after,
+  .glitch-9::before, .glitch-9::after,
+  .glitch-10::before, .glitch-10::after {
+    animation: none !important;
+  }
+
+  /* shake: the tremor stops */
+  .shake-1, .shake-2, .shake-3, .shake-4, .shake-5,
+  .shake-6, .shake-7, .shake-8, .shake-9, .shake-10 {
+    animation: none !important;
+  }
+
+  /* flicker: steady power for once */
+  .flicker-1, .flicker-2, .flicker-3, .flicker-4, .flicker-5,
+  .flicker-6, .flicker-7, .flicker-8, .flicker-9, .flicker-10 {
+    animation: none !important;
+  }
+
+  /* beam sweep: kill it entirely, no ghost lines */
+  .crt-beam {
+    animation: none !important;
+    display: none;
+  }
+
+  /* die: already dead, just show the corpse */
+  .die, .die-slow, .die-instant, .die-corrupt {
+    animation: none !important;
+    clip-path: none;
+    filter: saturate(0) brightness(0.7);
+  }
+
+  /* progress bars: stuck forever. on brand, honestly */
+  .regress .progress-indicator-bar,
+  .progress-stuck .progress-indicator-bar,
+  .progress-erratic .progress-indicator-bar {
+    animation: none !important;
+  }
+
+  /* cascade: all the bad news at once */
+  .cascade .window {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  /* critical: stops screaming, keeps the red */
+  .window.critical .title-bar {
+    animation: none !important;
+  }
+}

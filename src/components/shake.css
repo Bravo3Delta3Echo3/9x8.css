@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Screen Shake
+   1 is the building's HVAC kicking on. 10 is the hard drive seeking its last sector.
+   ========================================================================== */
+
+.shake-1  { animation: shake 1s steps(10) infinite; --9x8-shake-magnitude: 0.5px; }
+.shake-2  { animation: shake 0.9s steps(10) infinite; --9x8-shake-magnitude: 1px; }
+.shake-3  { animation: shake 0.8s steps(10) infinite; --9x8-shake-magnitude: 1.5px; }
+.shake-4  { animation: shake 0.7s steps(10) infinite; --9x8-shake-magnitude: 2px; }
+.shake-5  { animation: shake 0.6s steps(10) infinite; --9x8-shake-magnitude: 3px; }
+.shake-6  { animation: shake 0.5s steps(10) infinite; --9x8-shake-magnitude: 4px; }
+.shake-7  { animation: shake 0.4s steps(10) infinite; --9x8-shake-magnitude: 5px; }
+.shake-8  { animation: shake 0.3s steps(10) infinite; --9x8-shake-magnitude: 6px; }
+.shake-9  { animation: shake 0.2s steps(10) infinite; --9x8-shake-magnitude: 7px; }
+.shake-10 { animation: shake 0.15s steps(10) infinite; --9x8-shake-magnitude: 8px; }
+
+
+@keyframes shake {
+  0%, 100% { transform: translate(0); }
+  10%  { transform: translate(calc(var(--9x8-shake-magnitude) * -1), 0); }
+  20%  { transform: translate(calc(var(--9x8-shake-magnitude) * 2), calc(var(--9x8-shake-magnitude) * -1)); }
+  30%  { transform: translate(calc(var(--9x8-shake-magnitude) * -4), calc(var(--9x8-shake-magnitude) * 2)); }
+  40%  { transform: translate(calc(var(--9x8-shake-magnitude) * 4), calc(var(--9x8-shake-magnitude) * -1)); }
+  50%  { transform: translate(calc(var(--9x8-shake-magnitude) * -1), calc(var(--9x8-shake-magnitude) * 2)); }
+  60%  { transform: translate(calc(var(--9x8-shake-magnitude) * 3), calc(var(--9x8-shake-magnitude) * 1)); }
+  70%  { transform: translate(calc(var(--9x8-shake-magnitude) * 1), calc(var(--9x8-shake-magnitude) * -2)); }
+  80%  { transform: translate(calc(var(--9x8-shake-magnitude) * -2), calc(var(--9x8-shake-magnitude) * 1)); }
+  90%  { transform: translate(calc(var(--9x8-shake-magnitude) * 1), calc(var(--9x8-shake-magnitude) * -1)); }
+}

@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Cascade
+   The popup storm you can't close fast enough.
+   Pairs with 98.css .window. Each one spawns slightly worse than the last.
+   ========================================================================== */
+
+.cascade {
+  position: relative;
+}
+
+.cascade .window {
+  position: absolute;
+  opacity: 0;
+  animation: cascade-pop-in 0.1s ease-out forwards;
+}
+
+/* --i is how deep you are. it goes to 20. good luck */
+.cascade .window:nth-child(1)  { --i: 0; }
+.cascade .window:nth-child(2)  { --i: 1; }
+.cascade .window:nth-child(3)  { --i: 2; }
+.cascade .window:nth-child(4)  { --i: 3; }
+.cascade .window:nth-child(5)  { --i: 4; }
+.cascade .window:nth-child(6)  { --i: 5; }
+.cascade .window:nth-child(7)  { --i: 6; }
+.cascade .window:nth-child(8)  { --i: 7; }
+.cascade .window:nth-child(9)  { --i: 8; }
+.cascade .window:nth-child(10) { --i: 9; }
+.cascade .window:nth-child(11) { --i: 10; }
+.cascade .window:nth-child(12) { --i: 11; }
+.cascade .window:nth-child(13) { --i: 12; }
+.cascade .window:nth-child(14) { --i: 13; }
+.cascade .window:nth-child(15) { --i: 14; }
+.cascade .window:nth-child(16) { --i: 15; }
+.cascade .window:nth-child(17) { --i: 16; }
+.cascade .window:nth-child(18) { --i: 17; }
+.cascade .window:nth-child(19) { --i: 18; }
+.cascade .window:nth-child(20) { --i: 19; }
+
+.cascade .window {
+  top: calc(var(--9x8-cascade-offset) * var(--i));
+  left: calc(var(--9x8-cascade-offset) * var(--i));
+  z-index: var(--i);
+  animation-delay: calc(var(--9x8-cascade-delay) * var(--i));
+}
+
+@keyframes cascade-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Variants ---------- */
+
+/* orderly: how it worked before everything went sideways */
+.cascade-orderly .window {
+  top: calc(30px * var(--i));
+  left: calc(30px * var(--i));
+}
+
+/* chaotic: nothing lines up. nothing was ever going to */
+.cascade-chaotic .window:nth-child(odd) {
+  transform: rotate(calc(var(--i) * 0.5deg));
+  left: calc(var(--9x8-cascade-offset) * var(--i) + 15px);
+}
+
+.cascade-chaotic .window:nth-child(even) {
+  transform: rotate(calc(var(--i) * -0.3deg));
+  top: calc(var(--9x8-cascade-offset) * var(--i) + 8px);
+}
+
+.cascade-chaotic .window:nth-child(3n) {
+  transform: rotate(calc(var(--i) * 0.8deg));
+  left: calc(var(--9x8-cascade-offset) * var(--i) - 20px);
+  top: calc(var(--9x8-cascade-offset) * var(--i) + 25px);
+}
+
+/* overwhelming: exponential. the system stopped negotiating */
+.cascade-overwhelming .window {
+  top: calc(var(--i) * 18px + var(--i) * var(--i) * 0.5px);
+  left: calc(var(--i) * 22px + var(--i) * var(--i) * 0.3px);
+}
+
+.cascade-overwhelming .window:nth-child(odd) {
+  transform: rotate(calc(var(--i) * 1.2deg - 3deg));
+}
+
+.cascade-overwhelming .window:nth-child(even) {
+  transform: rotate(calc(var(--i) * -0.8deg + 2deg));
+}

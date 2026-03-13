@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Corrupted Progress
+   Progress bars that lie to your face. Pairs with 98.css .progress-indicator.
+   ========================================================================== */
+
+/* regress: it's going backwards. you're losing ground */
+.regress .progress-indicator-bar {
+  animation: regress 5s linear infinite;
+}
+
+@keyframes regress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+/* stuck at 99%. you knew it would. it always does */
+.progress-stuck .progress-indicator-bar {
+  animation: stuck 3s ease-out forwards;
+}
+
+@keyframes stuck {
+  0%   { width: 0%; }
+  90%  { width: 95%; }
+  95%  { width: 98%; }
+  98%  { width: 99%; }
+  100% { width: 99%; }
+}
+
+/* erratic: the bar is rolling dice. so is your data */
+.progress-erratic .progress-indicator-bar {
+  animation: erratic 4s steps(1) infinite;
+}
+
+@keyframes erratic {
+  0%   { width: 15%; }
+  10%  { width: 62%; }
+  20%  { width: 31%; }
+  30%  { width: 88%; }
+  40%  { width: 7%; }
+  50%  { width: 73%; }
+  60%  { width: 44%; }
+  70%  { width: 91%; }
+  80%  { width: 22%; }
+  90%  { width: 56%; }
+  100% { width: 15%; }
+}

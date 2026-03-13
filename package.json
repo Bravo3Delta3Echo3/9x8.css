@@ -1,0 +1,41 @@
+{
+  "name": "@noided/9x8",
+  "version": "0.3.0",
+  "description": "Corrupted Windows 98 CSS framework. The chaos layer on top of 98.css.",
+  "main": "dist/9x8.css",
+  "style": "dist/9x8.css",
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CloudtoMetal/9x8.git"
+  },
+  "keywords": [
+    "css",
+    "windows-98",
+    "retro",
+    "glitch",
+    "corruption",
+    "98.css",
+    "ui",
+    "design-system"
+  ],
+  "author": "CloudtoMetal",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/CloudtoMetal/9x8/issues"
+  },
+  "homepage": "https://github.com/CloudtoMetal/9x8#readme",
+  "devDependencies": {
+    "postcss": "^8.5.0",
+    "autoprefixer": "^10.4.0",
+    "cssnano": "^7.0.0",
+    "chokidar": "^4.0.0"
+  }
+}

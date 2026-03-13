@@ -1,0 +1,12 @@
+/* ==========================================================================
+   9x8 Base
+   Tag it and walk away. At corruption 0, nothing happens.
+   Crank it up and the colors start lying to you.
+   ========================================================================== */
+
+[data-9x8],
+[data-corruption] {
+  filter: hue-rotate(var(--9x8-hue-shift))
+    saturate(var(--9x8-saturation))
+    contrast(var(--9x8-contrast));
+}
